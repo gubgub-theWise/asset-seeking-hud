@@ -1,0 +1,13 @@
+=== CALIBRATING: nodes are measuring each other (~30 s). Don't move the nodes. ===
+
+=== CALIBRATION RESULT ===
+Node 1 reported
+Node 2 reported
+Node 3 reported
+d12=1.369 d13=1.869 d14=1.204 d23=0.962 d24=2.134 d34=1.864
+Node positions (saved):
+  Node 1: x=-0.360 y=1.538 z=0.000
+  Node 2: x=0.000 y=0.000 z=0.000
+  Node 3: x=0.962 y=0.000 z=0.000
+  Node 4: x=1.042 y=1.862 z=0.000
+WARNING: tall node is only 0.000 m above the table nodes (needs 0.15 m for 3D). Raise it and recalibrate.

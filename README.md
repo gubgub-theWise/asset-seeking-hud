@@ -117,7 +117,7 @@ The scanner only publishes once 3 or more nodes answer.
 4. **Namespaces > Custom**: add a namespace with subscription `uwbhud-7f3a/#` and payload format **JSON**.
 5. If no tags appear, disable and re-enable MQTT Engine under **General Settings**.
 6. In the Designer, switch the Tag Browser provider to **MQTT Engine**. Tags for `blue/pos`, `assets/<tag id>` and `target` appear automatically, one tag per JSON field.
-7. Build a Perspective view from those tags: a map of the operator and assets, and a table with each asset's distance to the operator. To dispatch a target, publish to `uwbhud-7f3a/target`:
+7. Import the manager view: Designer, **File > Import**, choose `ignition/term_project.zip`. It has the map, asset table, dispatch and lock. To dispatch a target from your own script, publish to `uwbhud-7f3a/target`:
    ```python
    system.cirruslink.engine.publish("Term_Proj", "uwbhud-7f3a/target", payload, 0, True)
    ```

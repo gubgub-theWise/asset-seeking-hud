@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://50uslcyg14"]
+
+[ext_resource type="Script" uid="uid://d0int2nspbqb8" path="res://color_rect.gd" id="1_rcc2w"]
+
+[node name="Node2D" type="Node2D" unique_id=1074683796]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1524140506]
+modulate = Color(0, 1, 1, 1)
+offset_left = 400.0
+offset_top = 250.0
+offset_right = 520.0
+offset_bottom = 370.0
+script = ExtResource("1_rcc2w")

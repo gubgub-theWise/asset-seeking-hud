@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFC Test</title>
+<style>
+  body { margin: 0; padding: 16px; background: #000; color: #9fd; font: 18px system-ui, sans-serif; }
+  button { width: 100%; padding: 16px; font-size: 22px; background: #123; color: #9fd; border: 1px solid #9fd; border-radius: 8px; }
+  #status { margin: 16px 0; color: #fc6; }
+  #last { margin: 12px 0; font: 28px monospace; word-break: break-all; }
+  ul { list-style: none; padding: 0; font: 16px monospace; color: #7aa; }
+</style>
+</head>
+<body>
+  <button id="start">Start NFC scan</button>
+  <div id="status">Tap the button, then hold a tag to the back of the phone.</div>
+  <div id="last">--</div>
+  <ul id="log"></ul>
+<script>
+const statusEl = document.getElementById('status');
+const lastEl = document.getElementById('last');
+const logEl = document.getElementById('log');
+
+function setStatus(t) { statusEl.textContent = t; }
+
+document.getElementById('start').addEventListener('click', async () => {
+  if (!('NDEFReader' in window)) {
+    setStatus('Web NFC not available. Use Chrome on Android, over https, with NFC turned on.');
+    return;
+  }
+  try {
+    const reader = new NDEFReader();
+    await reader.scan();
+    setStatus('Scanning. Hold a tag to the back of the phone.');
+
+    reader.addEventListener('reading', ({ serialNumber }) => {
+      const id = (serialNumber || 'no-serial').toUpperCase();
+      lastEl.textContent = id;
+      const li = document.createElement('li');
+      li.textContent = new Date().toLocaleTimeString() + '  ' + id;
+      logEl.prepend(li);
+      if (navigator.vibrate) navigator.vibrate(80);
+    });
+
+    reader.addEventListener('readingerror', () => {
+      setStatus('Tag seen but not readable (not NDEF). Try an NTAG sticker.');
+    });
+  } catch (err) {
+    setStatus('Scan failed: ' + err.name + ' ' + err.message);
+  }
+});
+</script>
+</body>
+</html>

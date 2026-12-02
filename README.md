@@ -51,7 +51,7 @@ All topics live under the root `uwbhud-7f3a` and are retained.
 
 ### What you need
 
-- 5x ESP32-DevKitC-32 and 5x REYAX RYUW122 UWB modules
+- 5x ESP32 and 5x REYAX RYUW122 UWB modules
 - NTAG213/215 NFC stickers
 - Android phone with NFC and Chrome
 - AR display glasses that take USB-C video (optional, the HUD also runs on the phone screen)

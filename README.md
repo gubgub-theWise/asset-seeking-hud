@@ -2,7 +2,7 @@
 
 Hands-free asset finding with UWB positioning, passive NFC tags, MQTT, Ignition, and a Godot HUD on AR display glasses.
 
-IIoT term project, Fall 2026. Gwen Eging.
+IIoT term project, Fall 2026. Gwen.
 
 ![System architecture](docs/architecture.png)
 
